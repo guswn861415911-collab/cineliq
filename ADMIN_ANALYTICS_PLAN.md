@@ -1,6 +1,6 @@
 # CINELIQ 관리자·활동 분석 설계 검토안
 
-후속 구현은 ADMIN_ANALYTICS_ROLLOUT.md에 기록한다. 아래 문서는 승인 전 설계 기준이며, 현재 로컬 구현은 완료했으나 운영 반영은 콘솔 로그인 복원이 필요해 대기 중이다.
+후속 구현은 ADMIN_ANALYTICS_ROLLOUT.md에 기록한다. 아래 문서는 승인 전 설계 기준이다. 현재 운영 DB 적용과 Pages 배포는 완료했으며, 활동·조회 수집 시작만 별도의 명시적 승인 대기 상태다.
 
 상태: 1~3단계 설계. 구현·운영 적용 승인 전. 기준은 운영 저장소 origin/main의 c850913이며, 작업 브랜치는 codex/admin-analytics-plan이다. cineliq-review와 리팩터링 브랜치는 변경하지 않았다.
 

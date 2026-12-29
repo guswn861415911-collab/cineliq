@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>관리자 대시보드 | CINELIQ</title>
+<script src="theme.js?v=1"></script>
+<script src="accessibility.js?v=1"></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=media-solid-1">
+<link rel="stylesheet" href="admin-dashboard.css?v=1">
+<script src="media-config.js" defer></script>
+<script src="media-cloud.js?v=analytics-1" defer></script>
+<script src="data.js?v=beginner-copy-2" defer></script>
+<script src="admin-dashboard.js?v=1" defer></script>
+</head>
+<body class="dashboard-body">
+<a class="dashboard-skip" href="#dashboardTitle">본문으로 건너뛰기</a>
+<header class="dashboard-header"><a class="dashboard-brand" href="index.html#home">CINELIQ</a><nav aria-label="사이트 이동"><a href="index.html#library">기법 라이브러리</a><a href="index.html#my">마이페이지</a></nav></header>
+<main class="dashboard-main">
+<div class="dashboard-heading"><div><p>ADMINISTRATION</p><h1 id="dashboardTitle" tabindex="-1">관리자 대시보드</h1></div><button id="refreshDashboard" type="button" disabled>새로고침</button></div>
+<p id="dashboardStatus" role="status" aria-live="polite">관리자 권한을 확인하고 있습니다.</p>
+<div id="dashboardContent" hidden>
+<p id="dashboardPeriod" class="dashboard-note"></p>
+<section aria-label="주요 통계"><div id="dashboardMetrics" class="dashboard-metrics"></div></section>
+<section class="dashboard-card" aria-labelledby="trendTitle"><h2 id="trendTitle">일별 가입·활동 추이</h2><p class="dashboard-note">한국 시간 기준 최근 30일 · 가입 추이는 현재 남아 있는 계정 기준입니다.</p><div id="dashboardChart" class="dashboard-chart" aria-hidden="true"></div><details><summary>추이를 표로 보기</summary><div class="dashboard-table-scroll"><table><caption class="dashboard-caption">일별 가입 회원 및 활동 회원</caption><thead><tr><th scope="col">날짜</th><th scope="col">신규 가입</th><th scope="col">활동 회원</th></tr></thead><tbody id="dashboardDaily"></tbody></table></div></details></section>
+<div class="dashboard-rankings"><section class="dashboard-card"><h2>많이 조회된 기법 TOP 10</h2><ol id="dashboardTopViews"></ol></section><section class="dashboard-card"><h2>많이 북마크된 기법 TOP 10</h2><ol id="dashboardTopBookmarks"></ol></section></div>
+<section class="dashboard-card" aria-labelledby="dashboardMembersTitle"><h2 id="dashboardMembersTitle">회원 목록</h2><p class="dashboard-note">이름·성별만 표시합니다. 성별은 회원이 선택 입력한 값이며, 없는 값은 미입력으로 표시합니다.</p>
+<form id="dashboardMemberSearch" class="dashboard-search"><label for="dashboardSearch">이름 검색</label><input id="dashboardSearch" type="search" maxlength="80" autocomplete="off"><button type="submit">검색</button></form>
+<p id="dashboardMemberStatus" role="status" aria-live="polite"></p><table><caption class="dashboard-caption">이름순 회원 목록</caption><thead><tr><th scope="col">이름</th><th scope="col">성별</th></tr></thead><tbody id="dashboardMembers"></tbody></table>
+<nav class="dashboard-pagination" aria-label="회원 목록 페이지"><button id="dashboardPrevious" type="button" disabled>이전</button><span id="dashboardPage"></span><button id="dashboardNext" type="button" disabled>다음</button></nav>
+</section>
+</div>
+</main>
+</body>
+</html>

@@ -380,8 +380,18 @@
     return [...bytes].map(byte => byte.toString(16).padStart(2, '0')).join('');
   }
 
+  const analytics = {
+    isAdmin: async () => Boolean(unwrap(await client.rpc('cineliq_is_admin'))),
+    overview: async () => unwrap(await client.rpc('cineliq_admin_overview')),
+    memberList: async (search, page = 0) => unwrap(await client.rpc('cineliq_admin_members', {p_search:search, p_page:page, p_limit:30})),
+    stats: async () => unwrap(await client.rpc('cineliq_public_technique_stats')),
+    record: async (techniqueId = null) => unwrap(await client.rpc('cineliq_record_activity', {p_technique_id:techniqueId})),
+    profile: async () => unwrap(await client.from('cineliq_member_profiles').select('gender').maybeSingle()),
+    saveGender: async (gender, expectedUserId) => unwrap(await client.rpc('cineliq_set_gender', {p_gender:gender, p_expected_user_id:expectedUserId})),
+  };
+
   window.CINELIQ_CLOUD = {
     configured, showAdmin: config.showAdmin, connect, canWrite, login, logout, onAuthChange, members,
-    catalog, upload, mutate, validate, digest, limits, types,
+    catalog, upload, mutate, validate, digest, limits, types, analytics,
   };
 })();

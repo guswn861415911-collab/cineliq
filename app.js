@@ -80,6 +80,8 @@ async function initMedia(){
   }
   try{
     await cloud.connect();
+    window.dispatchEvent(new Event('cineliq-cloud-ready'));
+    void window.CINELIQ_ANALYTICS?.start();
     void member.start().catch(error=>console.warn('CINELIQ member session:',error));
     await refreshCloud();
     await admin.start();
@@ -103,7 +105,7 @@ function renderMobileFilters(){
  mediaRoot.innerHTML=[['image','이미지 기법'],['video','영상 기법']].map(([v,n])=>`<button class="mobile-filter-chip ${state.types.has(v)?'active':''}" aria-pressed="${state.types.has(v)}" data-type="${v}">${n}</button>`).join('');
 }
 function renderTags(){if(!state.admin)state.media='all';const mediaSort=$('#sortSelect option[value=media]');mediaSort.hidden=!state.admin;mediaSort.disabled=!state.admin;if(!state.admin&&state.sort==='media'){state.sort='number';$('#sortSelect').value='number';}document.querySelectorAll('[data-type]').forEach(b=>{b.classList.toggle('active',state.types.has(b.dataset.type));b.setAttribute('aria-pressed',String(state.types.has(b.dataset.type)));});document.querySelectorAll('[data-registration-group]').forEach(el=>el.hidden=!state.admin);$('#tagFilters').innerHTML=`<button class="chip ${state.tags.size===0?'active':''}" data-tag="all">전체</button>`+TAGS.map(t=>`<button class="chip ${state.tags.has(t)?'active':''}" data-tag="${esc(t)}">${esc(t)}</button>`).join('');document.querySelectorAll('[data-media]').forEach(b=>b.classList.toggle('active',b.dataset.media===state.media));document.querySelectorAll('.admin-media-filter').forEach(b=>b.hidden=!state.admin);renderMobileFilters()}
-function filtered(){const q=state.search.toLocaleLowerCase().trim();let a=ITEMS.filter(i=>{if(state.major!=='all'&&i.major!==state.major)return false;if(state.section&&i.sectionNo!==state.section)return false;if(state.tags.size&&![...state.tags].some(t=>i.tags.includes(t)))return false;const has=state.mediaMap.has(i.id);if(state.admin&&(state.media==='ready'&&!has||state.media==='missing'&&has))return false;if(!window.CINELIQ_CONTENT_TYPES.matches(i,state.types))return false;return !q||(practice?practice.matches(i,q):[i.ko,i.en,i.description,i.section,...i.tags].join(' ').toLocaleLowerCase().includes(q))});const sort=state.sort;if(sort==='az')a.sort((a,b)=>a.en.localeCompare(b.en,'en'));else if(sort==='za')a.sort((a,b)=>b.en.localeCompare(a.en,'en'));else if(sort==='ko')a.sort((a,b)=>a.ko.localeCompare(b.ko,'ko'));else if(sort==='media')a.sort((a,b)=>Number(state.mediaMap.has(b.id))-Number(state.mediaMap.has(a.id))||a.number-b.number);return a}
+function filtered(){const q=state.search.toLocaleLowerCase().trim();let a=ITEMS.filter(i=>{if(state.major!=='all'&&i.major!==state.major)return false;if(state.section&&i.sectionNo!==state.section)return false;if(state.tags.size&&![...state.tags].some(t=>i.tags.includes(t)))return false;const has=state.mediaMap.has(i.id);if(state.admin&&(state.media==='ready'&&!has||state.media==='missing'&&has))return false;if(!window.CINELIQ_CONTENT_TYPES.matches(i,state.types))return false;return !q||(practice?practice.matches(i,q):[i.ko,i.en,i.description,i.section,...i.tags].join(' ').toLocaleLowerCase().includes(q))});const sort=state.sort;if(sort==='az')a.sort((a,b)=>a.en.localeCompare(b.en,'en'));else if(sort==='za')a.sort((a,b)=>b.en.localeCompare(a.en,'en'));else if(sort==='ko')a.sort((a,b)=>a.ko.localeCompare(b.ko,'ko'));else if(sort==='media')a.sort((a,b)=>Number(state.mediaMap.has(b.id))-Number(state.mediaMap.has(a.id))||a.number-b.number);return window.CINELIQ_ANALYTICS?.sort(a,sort)||a}
 function mediaElement(item,row,detail){
   const source=detail?row.url:row.thumbnail||row.url;
   if(row.kind==='video'){
@@ -142,7 +144,7 @@ const copyIcon = `<svg class="copy-icon" viewBox="0 0 24 24" width="16" height="
 const practice=window.CINELIQ_PRACTICE?.({items:itemById,escape:esc,copyIcon});
 window.CINELIQ_GLOSSARY({practice});
 const fullLearning=window.CINELIQ_FULL_UI?.({items:itemById,escape:esc,copyIcon});
-function card(i){return `<article class="tech-card" data-open="${i.id}"${state.open===i.id?' data-selected':''} aria-label="${esc(i.ko)}">${mediaHTML(i)}<div class="card-content"><div class="card-section">${esc(i.section)} · ${majorName(i.major)}</div><div class="card-title-row"><h3 class="card-title"><button class="card-title-open" type="button" data-open="${i.id}" aria-label="${esc(i.ko)} 상세 보기">${esc(i.ko)}</button></h3><button class="copy-icon-btn" type="button" data-copy="${i.id}" aria-label="${esc(i.en)} 영문 명칭 복사" title="영문 명칭 복사">${copyIcon}</button></div><div class="card-en">${esc(i.displaySubtitle||i.en)}</div><p class="card-description">${esc(cardSummary(i))}</p><div class="card-actions">${member.favoriteButton(i.id)}<span class="open-link">기법 살펴보기 <span aria-hidden="true">↗</span></span></div></div></article>`}
+function card(i){return `<article class="tech-card" data-open="${i.id}"${state.open===i.id?' data-selected':''} aria-label="${esc(i.ko)}">${mediaHTML(i)}<div class="card-content"><div class="card-section">${esc(i.section)} · ${majorName(i.major)}</div><div class="card-title-row"><h3 class="card-title"><button class="card-title-open" type="button" data-open="${i.id}" aria-label="${esc(i.ko)} 상세 보기">${esc(i.ko)}</button></h3><button class="copy-icon-btn" type="button" data-copy="${i.id}" aria-label="${esc(i.en)} 영문 명칭 복사" title="영문 명칭 복사">${copyIcon}</button></div><div class="card-en">${esc(i.displaySubtitle||i.en)}</div><p class="card-description">${esc(cardSummary(i))}</p><div class="card-actions">${member.favoriteButton(i.id)}<span class="tech-view-count" data-view-count="${i.id}" hidden></span><span class="open-link">기법 살펴보기 <span aria-hidden="true">↗</span></span></div></div></article>`}
 let revealObserver=null;
 let scrollObserver=null;
 function observeReveals(){
@@ -251,8 +253,10 @@ function openDetail(id,focus=true,order=null){const i=itemById.get(id);if(!i)ret
   if(order){detailOrder=[...new Set(order)].filter(key=>itemById.has(key));detailReturn=document.activeElement;}
   if(!detailOrder.includes(id))detailOrder=[id];
   $('#detailBody').querySelectorAll('video').forEach(video=>video.pause());
-  cleanupDetail();detailAnimation?.cancel();state.open=id;document.querySelector('.tech-card[data-selected]')?.removeAttribute('data-selected');$('.tech-card[data-open="'+id+'"]')?.setAttribute('data-selected','');const prompt=makePrompt(i);const lesson=window.CINELIQ_LESSON?.({item:i,items:itemById,escape:esc,media:item=>mediaHTML(item),copyIcon,practice,fullLearning})||'';$('#detailBody').innerHTML=`<div class="detail-inner"><div class="detail-overline">${esc(majorName(i.major).toUpperCase())} / ${esc(i.section)}</div><div class="detail-heading"><h2 id="detailTitle" tabindex="-1">${esc(i.ko)}</h2><div class="detail-actions">${member.favoriteButton(i.id)}<button class="btn outline small" data-copy="${i.id}" type="button">${copyIcon} 영문명 복사</button></div></div><p class="detail-en">${esc(i.displaySubtitle||i.en)} ${practice?.badges(id)||''}</p><p class="detail-summary">${esc(i.summary||cardSummary(i))}</p>${mediaHTML(i,true)}<div class="detail-info">${lesson||`<p class="info-label">ABOUT THIS TECHNIQUE</p><p class="detail-description">${esc(i.description)}</p>`}<div class="detail-tags">${i.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div><div class="prompt-box"><div class="prompt-head"><strong>프롬프트 템플릿 (수정용)</strong><button class="btn outline small" type="button" id="copyPrompt">${copyIcon} 템플릿 복사</button></div><p class="prompt-text">${esc(prompt)}</p><div class="prompt-hint">인물·장소·연출을 바꿔 쓰는 수정용 템플릿입니다. 위의 완성형 예시와 구분해 활용하세요.</div></div>${state.admin?admin.markup(i,state.mediaMap.get(i.id)||[]):legacyDownload(i)}</div>`;
-  $('#detailModal').hidden=false;$('.app-shell').inert=true;
+  cleanupDetail();detailAnimation?.cancel();state.open=id;document.querySelector('.tech-card[data-selected]')?.removeAttribute('data-selected');$('.tech-card[data-open="'+id+'"]')?.setAttribute('data-selected','');const prompt=makePrompt(i);const lesson=window.CINELIQ_LESSON?.({item:i,items:itemById,escape:esc,media:item=>mediaHTML(item),copyIcon,practice,fullLearning})||'';$('#detailBody').innerHTML=`<div class="detail-inner"><div class="detail-overline">${esc(majorName(i.major).toUpperCase())} / ${esc(i.section)}</div><div class="detail-heading"><h2 id="detailTitle" tabindex="-1">${esc(i.ko)}</h2><div class="detail-actions">${member.favoriteButton(i.id)}<button class="btn outline small" data-copy="${i.id}" type="button">${copyIcon} 영문명 복사</button></div></div><p class="detail-en">${esc(i.displaySubtitle||i.en)} ${practice?.badges(id)||''}</p><p class="tech-view-count" data-view-count="${i.id}" hidden></p><p class="detail-summary">${esc(i.summary||cardSummary(i))}</p>${mediaHTML(i,true)}<div class="detail-info">${lesson||`<p class="info-label">ABOUT THIS TECHNIQUE</p><p class="detail-description">${esc(i.description)}</p>`}<div class="detail-tags">${i.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div><div class="prompt-box"><div class="prompt-head"><strong>프롬프트 템플릿 (수정용)</strong><button class="btn outline small" type="button" id="copyPrompt">${copyIcon} 템플릿 복사</button></div><p class="prompt-text">${esc(prompt)}</p><div class="prompt-hint">인물·장소·연출을 바꿔 쓰는 수정용 템플릿입니다. 위의 완성형 예시와 구분해 활용하세요.</div></div>${state.admin?admin.markup(i,state.mediaMap.get(i.id)||[]):legacyDownload(i)}</div>`;
+  $('#detailModal').hidden=false;
+  if(changed)window.CINELIQ_ANALYTICS?.open(id);
+  window.CINELIQ_ANALYTICS?.paint();$('.app-shell').inert=true;
   panel.scrollTop=changed?0:scroll;
   paintDetailNavigation();window.CINELIQ_IMAGE_CAROUSEL.bind($('#detailBody'));
   document.addEventListener('keydown',detailKeys);
@@ -283,6 +287,7 @@ function legacyDownload(item){
   return `<p class="storage-status"><a class="btn outline small" href="${esc(record.url)}" download="cineliq-${esc(item.id)}-${esc(record.name)}">로컬 원본 다운로드</a></p>`;
 }
 function closeDetail(){
+  window.CINELIQ_ANALYTICS?.close();
   cleanupDetail();detailAnimation?.cancel();
   $('#detailBody').querySelectorAll('video').forEach(video=>video.pause());
   $('#detailModal').hidden=true;$('.app-shell').inert=false;document.removeEventListener('keydown',detailKeys);
@@ -469,5 +474,7 @@ function setupHeroVideo() {
 }
 
 const navigateView=setupMobileViews(setupHeroVideo());document.addEventListener('click',e=>{const link=e.target.closest('[data-site-view]');if(!link)return;e.preventDefault();if(link.dataset.siteView==='library'&&!matchMedia('(max-width:760px)').matches&&!['my','glossary'].includes(location.hash.slice(1))){document.querySelector('.catalog').scrollIntoView();document.querySelector('#catalogTitle').focus({preventScroll:true});return;}navigateView(link.dataset.siteView);});
+window.addEventListener('cineliq-statistics',()=>{renderCards();window.CINELIQ_ANALYTICS?.paint();});
+new MutationObserver(()=>window.CINELIQ_ANALYTICS?.paint()).observe($('#cardGrid'),{childList:true});
 renderAll();events(()=>navigateView('library'));void initMedia();
 })();

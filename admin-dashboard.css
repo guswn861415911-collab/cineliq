@@ -1,0 +1,53 @@
+.dashboard-body { background:#0B0B0B; color:#FFF; margin:0; }
+.dashboard-header { min-height:72px; border-bottom:1px solid #2A2A2A; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:12px clamp(20px,4vw,60px); }
+.dashboard-brand { font-family:Montserrat,Arial,sans-serif; font-size:26px; font-weight:700; }
+.dashboard-header nav { display:flex; gap:20px; font-size:13px; flex-wrap:wrap; }
+.dashboard-main { max-width:1320px; margin:auto; padding:40px clamp(20px,4vw,60px) 70px; }
+.dashboard-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.dashboard-heading p { font-size:11px; letter-spacing:.15em; color:#D6D8DB; }
+.dashboard-heading h1 { margin:10px 0 20px; font-size:clamp(24px,4vw,36px); }
+.dashboard-body button,.dashboard-body input { min-height:44px; border:1px solid #444; border-radius:6px; background:#151515; color:#FFF; padding:10px 16px; font:inherit; font-size:13px; }
+.dashboard-body button { cursor:pointer; }
+.dashboard-body button:hover:not(:disabled) { background:#252525; }
+.dashboard-body button:disabled { opacity:.45; cursor:default; }
+.dashboard-body :focus-visible { outline:2px solid #D6D8DB; outline-offset:3px; }
+.dashboard-note { color:#C4C4C4; font-size:13px; line-height:1.8; overflow-wrap:anywhere; }
+.dashboard-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:24px 0; }
+.dashboard-card,.dashboard-metric { background:#151515; border:1px solid #2A2A2A; border-radius:10px; padding:22px; min-width:0; }
+.dashboard-metric h2 { color:#CCC; font-size:13px; font-weight:500; margin:0 0 14px; }
+.dashboard-metric p { font-size:27px; font-weight:700; margin:0; }
+.dashboard-card h2 { font-size:18px; margin:0 0 15px; }
+.dashboard-rankings { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin:20px 0; }
+.dashboard-card ol { padding-left:22px; margin:0; }
+.dashboard-card li { padding:9px 0; font-size:13px; border-bottom:1px solid #2A2A2A; overflow-wrap:anywhere; }
+.dashboard-card li:last-child { border:0; }
+.dashboard-body table { border-collapse:collapse; width:100%; text-align:left; table-layout:fixed; }
+.dashboard-body th,.dashboard-body td { padding:13px 10px; border-bottom:1px solid #2A2A2A; overflow-wrap:anywhere; font-size:13px; }
+.dashboard-body th { color:#CCC; font-weight:500; }
+.dashboard-caption { text-align:left; color:#CCC; font-size:12px; padding:12px 0; }
+.dashboard-table-scroll { overflow-x:auto; }
+.dashboard-chart { display:flex; align-items:flex-end; gap:4px; height:140px; margin:25px 0 12px; border-bottom:1px solid #777; }
+.dashboard-chart-column { display:flex; align-items:flex-end; flex:1; height:100%; gap:1px; }
+.dashboard-chart-bar { display:block; width:50%; min-height:1px; background:#FFF; }
+.dashboard-chart-bar.active { background:#777; }
+.dashboard-search { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.dashboard-search input { flex:1; min-width:120px; width:100%; }
+.dashboard-pagination { display:flex; justify-content:center; align-items:center; gap:20px; margin-top:20px; }
+.dashboard-skip { position:absolute; left:16px; top:-100px; z-index:10; padding:12px; background:#FFF; color:#000; }
+.dashboard-skip:focus { top:12px; }
+.dashboard-member-link[hidden] { display:none; }
+.dashboard-member-link { display:inline-flex; align-items:center; min-height:44px; margin:12px 0; }
+.member-gender-form { display:grid; gap:12px; }
+.member-gender-form label { display:grid; gap:8px; }
+.member-gender-form select,.member-gender-form input { width:100%; max-width:100%; min-height:44px; padding:10px; box-sizing:border-box; background:var(--panel,#151515); color:inherit; border:1px solid #666; border-radius:6px; }
+.tech-view-count { font-size:11px; color:inherit; opacity:.8; }
+.analytics-status { font-size:12px; }
+@media(max-width:760px) {
+ .dashboard-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .dashboard-rankings { grid-template-columns:minmax(0,1fr); }
+ .dashboard-card,.dashboard-metric { padding:16px; }
+ .dashboard-header { gap:12px; }
+ .dashboard-header nav { gap:12px; font-size:12px; }
+ .dashboard-metric p { font-size:22px; }
+}
+@media(max-width:360px) { .dashboard-metrics { grid-template-columns:minmax(0,1fr); } .dashboard-header { flex-wrap:wrap; } }
